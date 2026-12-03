@@ -1,0 +1,6 @@
+#!/bin/sh
+# Drop non-AMD GPU drivers that plymouth queues under MODULES=most.
+# Their firmware (mostly nvidia GSP) overflows the 512 MB ESP. Host GPU: AMD.
+case "$1" in prereqs) exit 0 ;; esac
+[ -f "$__MODULES_TO_ADD" ] || exit 0
+sed -i -E '/^(nouveau|i915|kvmgt|xe|radeon|ch7006|sil164)$/d' "$__MODULES_TO_ADD"
